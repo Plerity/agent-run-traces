@@ -1,0 +1,24 @@
+# A local OpenTelemetry Collector that receives OTLP/HTTP on 127.0.0.1:$OTLP_HTTP_PORT (default 4318) and
+# writes every span to a file. Needs a Collector build that includes the file
+# exporter (the "contrib" distribution). SPANS_DIR is the output directory.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 127.0.0.1:${env:OTLP_HTTP_PORT:-4318}
+
+exporters:
+  file:
+    path: ${env:SPANS_DIR}/spans.jsonl
+    flush_interval: 1s
+
+service:
+  telemetry:
+    metrics:
+      level: none
+    logs:
+      level: warn
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [file]

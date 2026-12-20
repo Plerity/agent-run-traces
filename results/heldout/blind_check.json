@@ -1,0 +1,94 @@
+{
+  "analysis_findings": [
+    {
+      "evidence": {
+        "base_bucket": "<64 KiB",
+        "base_p50_s": 0.257,
+        "n_slow": 12,
+        "ratio": 23.56,
+        "slow_bucket": ">=1 MiB",
+        "slow_p50_s": 6.054,
+        "slow_p95_s": 7.406
+      },
+      "kind": "slow_large_input",
+      "score": 23.56,
+      "subject": "resize_image",
+      "summary": "resize_image: p50 6.054s for inputs >=1 MiB against 0.257s for <64 KiB"
+    },
+    {
+      "evidence": {
+        "attempts": 135,
+        "common_error": "upstream_unavailable",
+        "failed_attempts": 49,
+        "failure_rate": 0.363,
+        "retries_that_succeeded": 33
+      },
+      "kind": "intermittent_failure",
+      "score": 0.363,
+      "subject": "lookup_inventory",
+      "summary": "lookup_inventory: 49 of 135 attempts failed (36%, mostly upstream_unavailable); 33 calls recovered on a retry"
+    },
+    {
+      "evidence": {
+        "example_runs": [
+          "run-0000",
+          "run-0040",
+          "run-0155"
+        ],
+        "looped_by_prompt_version": {
+          "v2": 3
+        },
+        "looped_runs": 3,
+        "repeated_tool": "resize_image",
+        "runs": 29,
+        "runs_by_prompt_version": {
+          "v2": 12
+        }
+      },
+      "kind": "tool_loop",
+      "score": 0.103,
+      "subject": "process_upload",
+      "summary": "process_upload: 3 of 29 runs repeated one tool call 4+ times (prompt versions of the looped runs: {'v2': 3}; all runs of those versions: {'v2': 12})"
+    },
+    {
+      "evidence": {
+        "n": 445,
+        "p50_s": 2.152,
+        "p95_s": 3.345,
+        "reference_p50_s": 0.757
+      },
+      "kind": "slow_ttft",
+      "score": 2.84,
+      "subject": "synth-mid-1",
+      "summary": "synth-mid-1: time to first chunk p50 2.152s, 2.8x the median of the models' p50 (0.76s)"
+    }
+  ],
+  "score": {
+    "false_alarm_detail": [],
+    "false_alarms": 0,
+    "faults_injected": 4,
+    "found": 4,
+    "found_detail": [
+      {
+        "kind": "slow_large_input",
+        "subject": "resize_image"
+      },
+      {
+        "kind": "intermittent_failure",
+        "subject": "lookup_inventory"
+      },
+      {
+        "kind": "tool_loop",
+        "subject": "process_upload"
+      },
+      {
+        "kind": "slow_ttft",
+        "subject": "synth-mid-1"
+      }
+    ],
+    "missed": 0,
+    "missed_detail": [],
+    "precision": 1.0,
+    "recall": 1.0
+  }
+}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1114" height="388" viewBox="0 0 1114 388" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11">
+<rect width="1114" height="388" fill="#ffffff"/>
+<text x="12" y="22" font-size="14" font-weight="bold" fill="#222">run-0074  condense_doc  outcome success  20.8 s</text>
+<line x1="330.0" y1="48" x2="330.0" y2="336" stroke="#e5e5e5"/>
+<text x="330.0" y="42" text-anchor="middle" fill="#666">0 s</text>
+<line x1="513.1" y1="48" x2="513.1" y2="336" stroke="#e5e5e5"/>
+<text x="513.1" y="42" text-anchor="middle" fill="#666">5 s</text>
+<line x1="696.3" y1="48" x2="696.3" y2="336" stroke="#e5e5e5"/>
+<text x="696.3" y="42" text-anchor="middle" fill="#666">10 s</text>
+<line x1="879.4" y1="48" x2="879.4" y2="336" stroke="#e5e5e5"/>
+<text x="879.4" y="42" text-anchor="middle" fill="#666">15 s</text>
+<line x1="1062.5" y1="48" x2="1062.5" y2="336" stroke="#e5e5e5"/>
+<text x="1062.5" y="42" text-anchor="middle" fill="#666">20 s</text>
+<rect x="0" y="56" width="1114" height="20" fill="#fafafa"/>
+<text x="12" y="70" fill="#222" xml:space="preserve">invoke_agent synthetic-agent</text>
+<rect x="330.0" y="59" width="760.0" height="14" fill="#3b4252" rx="2"/>
+<text x="338.0" y="70" fill="#ffffff" text-anchor="start">20.75 s  condense_doc  outcome success  tokens in 5632 out 462</text>
+<text x="12" y="90" fill="#222" xml:space="preserve">  chat synth-mid-1</text>
+<rect x="330.0" y="79" width="78.3" height="14" fill="#4c78a8" rx="2"/>
+<text x="414.3" y="90" fill="#444" text-anchor="start">2.14 s  first chunk 1.52 s  in 711 out 60  tool_calls</text>
+<rect x="0" y="96" width="1114" height="20" fill="#fafafa"/>
+<text x="12" y="110" fill="#222" xml:space="preserve">  agent_run.guard tool-allowlist</text>
+<rect x="408.3" y="99" width="2.0" height="14" fill="#7f7f7f" rx="2"/>
+<text x="416.3" y="110" fill="#444" text-anchor="start">0.00 s  ALLOWED</text>
+<text x="12" y="130" fill="#222" xml:space="preserve">  agent_run.guard repeat-call-limit</text>
+<rect x="408.3" y="119" width="2.0" height="14" fill="#7f7f7f" rx="2"/>
+<text x="416.3" y="130" fill="#444" text-anchor="start">0.00 s  ALLOWED</text>
+<rect x="0" y="136" width="1114" height="20" fill="#fafafa"/>
+<text x="12" y="150" fill="#222" xml:space="preserve">  execute_tool fetch_record</text>
+<rect x="408.3" y="139" width="4.1" height="14" fill="#f58518" rx="2"/>
+<text x="418.5" y="150" fill="#444" text-anchor="start">0.11 s  input 8 KiB</text>
+<text x="12" y="170" fill="#222" xml:space="preserve">  chat synth-mid-1</text>
+<rect x="412.5" y="159" width="102.0" height="14" fill="#4c78a8" rx="2"/>
+<text x="520.4" y="170" fill="#444" text-anchor="start">2.78 s  first chunk 1.87 s  in 1024 out 72  tool_calls</text>
+<rect x="0" y="176" width="1114" height="20" fill="#fafafa"/>
+<text x="12" y="190" fill="#222" xml:space="preserve">  agent_run.guard tool-allowlist</text>
+<rect x="514.4" y="179" width="2.0" height="14" fill="#7f7f7f" rx="2"/>
+<text x="522.4" y="190" fill="#444" text-anchor="start">0.00 s  ALLOWED</text>
+<text x="12" y="210" fill="#222" xml:space="preserve">  agent_run.guard repeat-call-limit</text>
+<rect x="514.4" y="199" width="2.0" height="14" fill="#7f7f7f" rx="2"/>
+<text x="522.4" y="210" fill="#444" text-anchor="start">0.00 s  ALLOWED</text>
+<rect x="0" y="216" width="1114" height="20" fill="#fafafa"/>
+<text x="12" y="230" fill="#222" xml:space="preserve">  execute_tool parse_document</text>
+<rect x="514.4" y="219" width="5.3" height="14" fill="#f58518" rx="2"/>
+<text x="525.7" y="230" fill="#444" text-anchor="start">0.14 s  input 107 KiB</text>
+<text x="12" y="250" fill="#222" xml:space="preserve">  chat synth-mid-1</text>
+<rect x="519.7" y="239" width="118.3" height="14" fill="#4c78a8" rx="2"/>
+<text x="644.0" y="250" fill="#444" text-anchor="start">3.23 s  first chunk 2.67 s  in 1767 out 40  tool_calls</text>
+<rect x="0" y="256" width="1114" height="20" fill="#fafafa"/>
+<text x="12" y="270" fill="#222" xml:space="preserve">  agent_run.guard tool-allowlist</text>
+<rect x="638.0" y="259" width="2.0" height="14" fill="#7f7f7f" rx="2"/>
+<text x="646.0" y="270" fill="#444" text-anchor="start">0.00 s  ALLOWED</text>
+<text x="12" y="290" fill="#222" xml:space="preserve">  agent_run.guard repeat-call-limit</text>
+<rect x="638.0" y="279" width="2.0" height="14" fill="#7f7f7f" rx="2"/>
+<text x="646.0" y="290" fill="#444" text-anchor="start">0.00 s  ALLOWED</text>
+<rect x="0" y="296" width="1114" height="20" fill="#fafafa"/>
+<text x="12" y="310" fill="#222" xml:space="preserve">  execute_tool resize_image</text>
+<rect x="638.0" y="299" width="279.8" height="14" fill="#f58518" rx="2"/>
+<text x="632.0" y="310" fill="#444" text-anchor="end">7.64 s  input 2.5 MiB</text>
+<text x="12" y="330" fill="#222" xml:space="preserve">  chat synth-mid-1</text>
+<rect x="917.8" y="319" width="172.2" height="14" fill="#4c78a8" rx="2"/>
+<text x="911.8" y="330" fill="#444" text-anchor="end">4.70 s  first chunk 1.54 s  in 2130 out 290  stop</text>
+<rect x="12" y="349" width="12" height="12" fill="#4c78a8" rx="2"/>
+<text x="30" y="359" fill="#444">model call</text>
+<rect x="162" y="349" width="12" height="12" fill="#f58518" rx="2"/>
+<text x="180" y="359" fill="#444">tool attempt</text>
+<rect x="312" y="349" width="12" height="12" fill="#7f7f7f" rx="2"/>
+<text x="330" y="359" fill="#444">guard decision</text>
+<rect x="462" y="349" width="12" height="12" fill="#e0b400" rx="2"/>
+<text x="480" y="359" fill="#444">retry backoff</text>
+<rect x="612" y="349" width="12" height="12" fill="#d62728" rx="2"/>
+<text x="630" y="359" fill="#444">failed or blocked</text>
+</svg>

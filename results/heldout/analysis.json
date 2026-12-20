@@ -1,0 +1,473 @@
+{
+  "counts": {
+    "runs": 200,
+    "spans": 3255,
+    "traces": 200
+  },
+  "findings": [
+    {
+      "evidence": {
+        "base_bucket": "<64 KiB",
+        "base_p50_s": 0.257,
+        "n_slow": 12,
+        "ratio": 23.56,
+        "slow_bucket": ">=1 MiB",
+        "slow_p50_s": 6.054,
+        "slow_p95_s": 7.406
+      },
+      "kind": "slow_large_input",
+      "score": 23.56,
+      "subject": "resize_image",
+      "summary": "resize_image: p50 6.054s for inputs >=1 MiB against 0.257s for <64 KiB"
+    },
+    {
+      "evidence": {
+        "attempts": 135,
+        "common_error": "upstream_unavailable",
+        "failed_attempts": 49,
+        "failure_rate": 0.363,
+        "retries_that_succeeded": 33
+      },
+      "kind": "intermittent_failure",
+      "score": 0.363,
+      "subject": "lookup_inventory",
+      "summary": "lookup_inventory: 49 of 135 attempts failed (36%, mostly upstream_unavailable); 33 calls recovered on a retry"
+    },
+    {
+      "evidence": {
+        "example_runs": [
+          "run-0000",
+          "run-0040",
+          "run-0155"
+        ],
+        "looped_by_prompt_version": {
+          "v2": 3
+        },
+        "looped_runs": 3,
+        "repeated_tool": "resize_image",
+        "runs": 29,
+        "runs_by_prompt_version": {
+          "v2": 12
+        }
+      },
+      "kind": "tool_loop",
+      "score": 0.103,
+      "subject": "process_upload",
+      "summary": "process_upload: 3 of 29 runs repeated one tool call 4+ times (prompt versions of the looped runs: {'v2': 3}; all runs of those versions: {'v2': 12})"
+    },
+    {
+      "evidence": {
+        "n": 445,
+        "p50_s": 2.152,
+        "p95_s": 3.345,
+        "reference_p50_s": 0.757
+      },
+      "kind": "slow_ttft",
+      "score": 2.84,
+      "subject": "synth-mid-1",
+      "summary": "synth-mid-1: time to first chunk p50 2.152s, 2.8x the median of the models' p50 (0.76s)"
+    }
+  ],
+  "retry_cost": [
+    {
+      "failed_attempts": 49,
+      "pct_of_all_run_time": 1.52,
+      "retries_waited": 46,
+      "retry_cost_s": 41.14,
+      "time_in_backoff_s": 14.0,
+      "time_in_failed_attempts_s": 27.14,
+      "tool": "lookup_inventory"
+    },
+    {
+      "failed_attempts": 1,
+      "pct_of_all_run_time": 0.03,
+      "retries_waited": 1,
+      "retry_cost_s": 0.76,
+      "time_in_backoff_s": 0.25,
+      "time_in_failed_attempts_s": 0.51,
+      "tool": "search_index"
+    }
+  ],
+  "run_repeats": [
+    {
+      "duration_s": 29.2,
+      "max_repeat": 4,
+      "outcome": "guard_blocked",
+      "prompt_version": "v2",
+      "repeat_blocks": 1,
+      "repeated_tool": "resize_image",
+      "run_id": "run-0000",
+      "task_type": "process_upload",
+      "total_tokens": 10505
+    },
+    {
+      "duration_s": 14.97,
+      "max_repeat": 4,
+      "outcome": "guard_blocked",
+      "prompt_version": "v2",
+      "repeat_blocks": 1,
+      "repeated_tool": "resize_image",
+      "run_id": "run-0040",
+      "task_type": "process_upload",
+      "total_tokens": 9864
+    },
+    {
+      "duration_s": 15.07,
+      "max_repeat": 4,
+      "outcome": "guard_blocked",
+      "prompt_version": "v2",
+      "repeat_blocks": 1,
+      "repeated_tool": "resize_image",
+      "run_id": "run-0155",
+      "task_type": "process_upload",
+      "total_tokens": 10935
+    }
+  ],
+  "tokens_by_task": [
+    {
+      "runs": 46,
+      "successful_runs": 45,
+      "task_type": "plan_trip",
+      "tokens_in_unsuccessful_runs": 11586,
+      "tokens_per_success_all_runs": 26328.0,
+      "tokens_per_successful_run": 26070.0,
+      "total_tokens": 1184739
+    },
+    {
+      "runs": 29,
+      "successful_runs": 26,
+      "task_type": "process_upload",
+      "tokens_in_unsuccessful_runs": 31304,
+      "tokens_per_success_all_runs": 8104.0,
+      "tokens_per_successful_run": 6900.0,
+      "total_tokens": 210705
+    },
+    {
+      "runs": 39,
+      "successful_runs": 39,
+      "task_type": "triage_ticket",
+      "tokens_in_unsuccessful_runs": null,
+      "tokens_per_success_all_runs": 7336.0,
+      "tokens_per_successful_run": 7336.0,
+      "total_tokens": 286085
+    },
+    {
+      "runs": 43,
+      "successful_runs": 43,
+      "task_type": "condense_doc",
+      "tokens_in_unsuccessful_runs": null,
+      "tokens_per_success_all_runs": 6734.0,
+      "tokens_per_successful_run": 6734.0,
+      "total_tokens": 289559
+    },
+    {
+      "runs": 43,
+      "successful_runs": 41,
+      "task_type": "quote_order",
+      "tokens_in_unsuccessful_runs": 4484,
+      "tokens_per_success_all_runs": 5179.0,
+      "tokens_per_successful_run": 5070.0,
+      "total_tokens": 212341
+    }
+  ],
+  "tool_failures": [
+    {
+      "attempts": 135,
+      "common_error": "upstream_unavailable",
+      "failed_attempts": 49,
+      "failure_rate": 0.363,
+      "retries_that_succeeded": 33,
+      "retry_attempts": 46,
+      "tool": "lookup_inventory"
+    },
+    {
+      "attempts": 170,
+      "common_error": "upstream_unavailable",
+      "failed_attempts": 1,
+      "failure_rate": 0.0059,
+      "retries_that_succeeded": 1,
+      "retry_attempts": 1,
+      "tool": "search_index"
+    },
+    {
+      "attempts": 127,
+      "common_error": null,
+      "failed_attempts": 0,
+      "failure_rate": 0.0,
+      "retries_that_succeeded": 0,
+      "retry_attempts": 0,
+      "tool": "calc_quote"
+    },
+    {
+      "attempts": 71,
+      "common_error": null,
+      "failed_attempts": 0,
+      "failure_rate": 0.0,
+      "retries_that_succeeded": 0,
+      "retry_attempts": 0,
+      "tool": "export_report"
+    },
+    {
+      "attempts": 82,
+      "common_error": null,
+      "failed_attempts": 0,
+      "failure_rate": 0.0,
+      "retries_that_succeeded": 0,
+      "retry_attempts": 0,
+      "tool": "fetch_record"
+    },
+    {
+      "attempts": 69,
+      "common_error": null,
+      "failed_attempts": 0,
+      "failure_rate": 0.0,
+      "retries_that_succeeded": 0,
+      "retry_attempts": 0,
+      "tool": "parse_document"
+    },
+    {
+      "attempts": 81,
+      "common_error": null,
+      "failed_attempts": 0,
+      "failure_rate": 0.0,
+      "retries_that_succeeded": 0,
+      "retry_attempts": 0,
+      "tool": "resize_image"
+    }
+  ],
+  "tool_latency": [
+    {
+      "max_s": 7.639,
+      "n": 81,
+      "p50_s": 0.292,
+      "p95_s": 6.707,
+      "tool": "resize_image"
+    },
+    {
+      "max_s": 3.314,
+      "n": 71,
+      "p50_s": 1.826,
+      "p95_s": 2.505,
+      "tool": "export_report"
+    },
+    {
+      "max_s": 0.595,
+      "n": 69,
+      "p50_s": 0.166,
+      "p95_s": 0.483,
+      "tool": "parse_document"
+    },
+    {
+      "max_s": 0.403,
+      "n": 86,
+      "p50_s": 0.254,
+      "p95_s": 0.357,
+      "tool": "lookup_inventory"
+    },
+    {
+      "max_s": 0.308,
+      "n": 169,
+      "p50_s": 0.176,
+      "p95_s": 0.254,
+      "tool": "search_index"
+    },
+    {
+      "max_s": 0.198,
+      "n": 82,
+      "p50_s": 0.119,
+      "p95_s": 0.161,
+      "tool": "fetch_record"
+    },
+    {
+      "max_s": 0.088,
+      "n": 127,
+      "p50_s": 0.061,
+      "p95_s": 0.083,
+      "tool": "calc_quote"
+    }
+  ],
+  "tool_latency_by_size": [
+    {
+      "bucket": 1,
+      "min_bytes": 102,
+      "n": 127,
+      "p50_s": 0.061,
+      "p95_s": 0.083,
+      "size_bucket": "<64 KiB",
+      "tool": "calc_quote"
+    },
+    {
+      "bucket": 1,
+      "min_bytes": 20480,
+      "n": 17,
+      "p50_s": 1.628,
+      "p95_s": 2.086,
+      "size_bucket": "<64 KiB",
+      "tool": "export_report"
+    },
+    {
+      "bucket": 2,
+      "min_bytes": 70964,
+      "n": 46,
+      "p50_s": 1.831,
+      "p95_s": 2.654,
+      "size_bucket": "64-256 KiB",
+      "tool": "export_report"
+    },
+    {
+      "bucket": 3,
+      "min_bytes": 270476,
+      "n": 8,
+      "p50_s": 1.869,
+      "p95_s": 2.196,
+      "size_bucket": "256 KiB-1 MiB",
+      "tool": "export_report"
+    },
+    {
+      "bucket": 5,
+      "min_bytes": 270476,
+      "n": 8,
+      "p50_s": 1.869,
+      "p95_s": 2.196,
+      "size_bucket": ">=256 KiB (pooled)",
+      "tool": "export_report"
+    },
+    {
+      "bucket": 1,
+      "min_bytes": 892,
+      "n": 82,
+      "p50_s": 0.119,
+      "p95_s": 0.161,
+      "size_bucket": "<64 KiB",
+      "tool": "fetch_record"
+    },
+    {
+      "bucket": 1,
+      "min_bytes": 102,
+      "n": 86,
+      "p50_s": 0.254,
+      "p95_s": 0.357,
+      "size_bucket": "<64 KiB",
+      "tool": "lookup_inventory"
+    },
+    {
+      "bucket": 1,
+      "min_bytes": 14414,
+      "n": 27,
+      "p50_s": 0.148,
+      "p95_s": 0.199,
+      "size_bucket": "<64 KiB",
+      "tool": "parse_document"
+    },
+    {
+      "bucket": 2,
+      "min_bytes": 66725,
+      "n": 29,
+      "p50_s": 0.162,
+      "p95_s": 0.212,
+      "size_bucket": "64-256 KiB",
+      "tool": "parse_document"
+    },
+    {
+      "bucket": 3,
+      "min_bytes": 268564,
+      "n": 4,
+      "p50_s": 0.207,
+      "p95_s": 0.259,
+      "size_bucket": "256 KiB-1 MiB",
+      "tool": "parse_document"
+    },
+    {
+      "bucket": 4,
+      "min_bytes": 1244023,
+      "n": 9,
+      "p50_s": 0.477,
+      "p95_s": 0.585,
+      "size_bucket": ">=1 MiB",
+      "tool": "parse_document"
+    },
+    {
+      "bucket": 5,
+      "min_bytes": 268564,
+      "n": 13,
+      "p50_s": 0.386,
+      "p95_s": 0.58,
+      "size_bucket": ">=256 KiB (pooled)",
+      "tool": "parse_document"
+    },
+    {
+      "bucket": 1,
+      "min_bytes": 23551,
+      "n": 21,
+      "p50_s": 0.257,
+      "p95_s": 0.37,
+      "size_bucket": "<64 KiB",
+      "tool": "resize_image"
+    },
+    {
+      "bucket": 2,
+      "min_bytes": 66451,
+      "n": 39,
+      "p50_s": 0.28,
+      "p95_s": 0.356,
+      "size_bucket": "64-256 KiB",
+      "tool": "resize_image"
+    },
+    {
+      "bucket": 3,
+      "min_bytes": 288230,
+      "n": 9,
+      "p50_s": 3.722,
+      "p95_s": 4.473,
+      "size_bucket": "256 KiB-1 MiB",
+      "tool": "resize_image"
+    },
+    {
+      "bucket": 4,
+      "min_bytes": 1121769,
+      "n": 12,
+      "p50_s": 6.054,
+      "p95_s": 7.406,
+      "size_bucket": ">=1 MiB",
+      "tool": "resize_image"
+    },
+    {
+      "bucket": 5,
+      "min_bytes": 288230,
+      "n": 21,
+      "p50_s": 4.642,
+      "p95_s": 7.216,
+      "size_bucket": ">=256 KiB (pooled)",
+      "tool": "resize_image"
+    },
+    {
+      "bucket": 1,
+      "min_bytes": 204,
+      "n": 169,
+      "p50_s": 0.176,
+      "p95_s": 0.254,
+      "size_bucket": "<64 KiB",
+      "tool": "search_index"
+    }
+  ],
+  "ttft_by_model": [
+    {
+      "model": "synth-mid-1",
+      "n": 445,
+      "p50_s": 2.152,
+      "p95_s": 3.345
+    },
+    {
+      "model": "synth-large-1",
+      "n": 122,
+      "p50_s": 0.757,
+      "p95_s": 1.102
+    },
+    {
+      "model": "synth-small-1",
+      "n": 324,
+      "p50_s": 0.313,
+      "p95_s": 0.497
+    }
+  ]
+}

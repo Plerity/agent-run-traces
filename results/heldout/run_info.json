@@ -1,0 +1,6 @@
+{
+  "run_date_utc": "2026-12-17",
+  "seed": 4242,
+  "runs": 200,
+  "collector": "otelcol-contrib version 0.167.0"
+}

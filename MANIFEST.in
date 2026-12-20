@@ -1,0 +1,6 @@
+include SECURITY.md
+include CHANGELOG.md
+recursive-include tests *.py *.gz
+recursive-include examples *.py
+recursive-include otelcol *.yaml
+recursive-include scripts *.sh

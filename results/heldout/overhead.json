@@ -1,0 +1,38 @@
+{
+  "exported_bytes_per_run": {
+    "otlp_json_lines": 16873,
+    "otlp_json_lines_gzip": 939,
+    "otlp_protobuf": 8311
+  },
+  "median_simulated_run_seconds": 12.3,
+  "modes": {
+    "off": {
+      "cpu_ms_per_run_median": 0.18,
+      "ms_per_run_max": 0.237,
+      "ms_per_run_median": 0.184,
+      "ms_per_run_min": 0.166
+    },
+    "on_encode_only": {
+      "added_ms_per_run": 1.862,
+      "added_pct_of_simulated_run": 0.0151,
+      "added_us_per_span": 114.5,
+      "cpu_ms_per_run_median": 2.016,
+      "ms_per_run_max": 2.151,
+      "ms_per_run_median": 2.046,
+      "ms_per_run_min": 1.879
+    },
+    "on_otlp_http_collector": {
+      "added_ms_per_run": 2.04,
+      "added_pct_of_simulated_run": 0.0166,
+      "added_us_per_span": 125.4,
+      "cpu_ms_per_run_median": 2.147,
+      "ms_per_run_max": 2.325,
+      "ms_per_run_median": 2.224,
+      "ms_per_run_min": 2.176
+    }
+  },
+  "python": "3.12.3",
+  "reps": 7,
+  "runs": 200,
+  "spans_per_run": 16.27
+}

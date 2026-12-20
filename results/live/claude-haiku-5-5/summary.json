@@ -1,0 +1,35 @@
+{
+  "attribute_coverage": 1.0,
+  "counts": {
+    "runs": 20,
+    "spans": 234,
+    "traces": 20
+  },
+  "coverage_violations": [],
+  "outcomes": {
+    "success": 20
+  },
+  "per_model": [
+    {
+      "call_p50_s": 1.008,
+      "call_p95_s": 1.894,
+      "calls": 46,
+      "calls_with_error": 0,
+      "input_tokens": 50877,
+      "model": "claude-haiku-5-5",
+      "output_tokens": 7362,
+      "ttft_p50_s": 0.59,
+      "ttft_p95_s": 1.234
+    }
+  ],
+  "provider": "anthropic",
+  "requested_model": "claude-haiku-5-5",
+  "response_models": [
+    "claude-haiku-5-5"
+  ],
+  "run_date_utc": "2026-12-17",
+  "run_duration_p50_s": 2.54,
+  "run_duration_p95_s": 3.15,
+  "runs_ended_by_exception": {},
+  "runs_requested": 20
+}

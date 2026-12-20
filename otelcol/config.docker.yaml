@@ -1,0 +1,26 @@
+# Collector config for docker/compose.yaml: receives OTLP/HTTP from the host, keeps a
+# file copy of every span (the analysis reads that file) and forwards the same spans to
+# the Jaeger container for a waterfall view.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  file:
+    path: /spans/spans.jsonl
+    flush_interval: 1s
+  otlp_grpc/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+service:
+  telemetry:
+    metrics:
+      level: none
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [file, otlp_grpc/jaeger]

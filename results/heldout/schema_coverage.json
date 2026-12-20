@@ -1,0 +1,29 @@
+{
+  "by_kind": {
+    "backoff": {
+      "complete": 47,
+      "spans": 47
+    },
+    "chat": {
+      "complete": 891,
+      "spans": 891
+    },
+    "execute_tool": {
+      "complete": 735,
+      "spans": 735
+    },
+    "guard": {
+      "complete": 1382,
+      "spans": 1382
+    },
+    "invoke_agent": {
+      "complete": 200,
+      "spans": 200
+    }
+  },
+  "complete": 3255,
+  "coverage": 1.0,
+  "spans": 3255,
+  "unrecognised": 0,
+  "violations": []
+}

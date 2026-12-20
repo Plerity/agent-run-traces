@@ -1,0 +1,35 @@
+{
+  "attribute_coverage": 1.0,
+  "counts": {
+    "runs": 20,
+    "spans": 264,
+    "traces": 20
+  },
+  "coverage_violations": [],
+  "outcomes": {
+    "success": 20
+  },
+  "per_model": [
+    {
+      "call_p50_s": 0.817,
+      "call_p95_s": 16.833,
+      "calls": 76,
+      "calls_with_error": 0,
+      "input_tokens": 32246,
+      "model": "gpt-oss:20b",
+      "output_tokens": 6372,
+      "ttft_p50_s": 0.143,
+      "ttft_p95_s": 16.522
+    }
+  ],
+  "provider": "ollama",
+  "requested_model": "gpt-oss:20b",
+  "response_models": [
+    "gpt-oss:20b"
+  ],
+  "run_date_utc": "2026-12-17",
+  "run_duration_p50_s": 4.89,
+  "run_duration_p95_s": 89.77,
+  "runs_ended_by_exception": {},
+  "runs_requested": 20
+}

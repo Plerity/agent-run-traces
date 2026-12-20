@@ -1,0 +1,25 @@
+{
+  "by_kind": {
+    "chat": {
+      "complete": 76,
+      "spans": 76
+    },
+    "execute_tool": {
+      "complete": 56,
+      "spans": 56
+    },
+    "guard": {
+      "complete": 112,
+      "spans": 112
+    },
+    "invoke_agent": {
+      "complete": 20,
+      "spans": 20
+    }
+  },
+  "complete": 264,
+  "coverage": 1.0,
+  "spans": 264,
+  "unrecognised": 0,
+  "violations": []
+}

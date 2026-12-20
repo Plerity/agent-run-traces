@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-run-traces"
+version = "0.1.0"
+description = "Turn an agent loop into one OpenTelemetry trace per run (GenAI semantic conventions, redaction on by default), then answer slow, wrong and expensive questions from the exported spans with DuckDB."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Plerity, Inc." }]
+requires-python = ">=3.11"
+keywords = ["opentelemetry", "tracing", "observability", "llm", "agents", "genai", "duckdb"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
+]
+dependencies = [
+    "opentelemetry-api>=1.30",
+    "opentelemetry-sdk>=1.30",
+    "opentelemetry-exporter-otlp-proto-http>=1.30",
+    "protobuf>=4",
+]
+
+[project.optional-dependencies]
+analysis = ["duckdb>=1.3"]
+anthropic = ["anthropic>=0.50"]
+openai = ["openai>=1.50"]
+test = ["pytest>=7", "duckdb>=1.3"]
+
+[project.scripts]
+agent-run-traces = "agent_run_traces.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/plerity/agent-run-traces"
+Issues = "https://github.com/plerity/agent-run-traces/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_run_traces = ["py.typed", "analysis/sql/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

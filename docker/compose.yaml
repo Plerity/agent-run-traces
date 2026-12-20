@@ -1,0 +1,23 @@
+# A local trace viewer: Jaeger for the waterfall, a Collector in front of it that also
+# keeps a file copy of the spans.
+#
+#   docker compose -f docker/compose.yaml up -d
+#   agent-run-traces replay --workload-dir <dir> --otlp-endpoint http://127.0.0.1:4318/v1/traces
+#   open http://localhost:16686   (service "synthetic-agent-service")
+#
+# Spans are also written to ./viewer-spans/spans.jsonl, so `agent-run-traces analyze` works on them.
+services:
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - "127.0.0.1:16686:16686"
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ../otelcol/config.docker.yaml:/etc/otelcol/config.yaml:ro
+      - ./viewer-spans:/spans
+    ports:
+      - "127.0.0.1:4318:4318"
+    depends_on:
+      - jaeger
